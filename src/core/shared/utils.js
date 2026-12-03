@@ -81,7 +81,8 @@ export function parseUrlQuery(url) {
   let param;
   let length;
   if (typeof urlToParse === 'string' && urlToParse.length) {
-    urlToParse = urlToParse.indexOf('?') > -1 ? urlToParse.replace(/\S*\?/, '') : '';
+    const queryStart = urlToParse.indexOf('?');
+    urlToParse = queryStart >= 0 ? urlToParse.slice(queryStart + 1) : '';
     params = urlToParse.split('&').filter((paramsPart) => paramsPart !== '');
     length = params.length;
 
