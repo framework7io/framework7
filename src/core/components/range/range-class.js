@@ -2,6 +2,22 @@ import $ from '../../shared/dom7.js';
 import { extend, nextTick, deleteProps } from '../../shared/utils.js';
 import Framework7Class from '../../shared/class.js';
 
+// Number of decimal places needed to write a number exactly, e.g. 0.25 -> 2, 1e-7 -> 7
+function decimalPlaces(value) {
+  let places = 0;
+  while (places < 20 && Math.round(value * 10 ** places) / 10 ** places !== value) {
+    places += 1;
+  }
+  return places;
+}
+
+// Snaps a value to the step grid, which starts at min (min, min + step, ...), and rounds away
+// the floating-point noise of the multiplication (3 * 0.1 = 0.30000000000000004)
+function snapToStep(value, step, min) {
+  const snapped = min + Math.round((value - min) / step) * step;
+  return Number(snapped.toFixed(Math.max(decimalPlaces(step), decimalPlaces(min))));
+}
+
 class Range extends Framework7Class {
   constructor(app, params) {
     super(params, [app]);
@@ -522,7 +538,7 @@ class Range extends Framework7Class {
         newValues = [newValues[0], newValues[0]];
       }
       newValues = newValues.map((value) =>
-        Math.max(Math.min(Math.round(value / step) * step, max), min),
+        Math.max(Math.min(snapToStep(value, step, min), max), min),
       );
       if (newValues[0] === range.value[0] && newValues[1] === range.value[1]) {
         return range;
@@ -534,7 +550,7 @@ class Range extends Framework7Class {
       range.layout();
     } else {
       oldValue = range.value;
-      const value = Math.max(Math.min(Math.round(newValue / step) * step, max), min);
+      const value = Math.max(Math.min(snapToStep(newValue, step, min), max), min);
       range.value = value;
       range.layout();
       valueChanged = oldValue !== value;
