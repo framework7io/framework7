@@ -364,6 +364,13 @@ class Popup extends Modal {
       $el.prevAll('.popup.modal-in').addClass('popup-behind');
       setPushOffset();
     });
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    popup.on('beforeDestroy', () => {
+      app.off('click', handleClick);
+      app.off('resize', updatePushOffset);
+      $(document).off('keydown', onKeyDown);
+    });
     popup.on('opened', () => {
       $el.removeClass('swipe-close-to-bottom swipe-close-to-top');
       if (popup.params.closeByBackdropClick) {
