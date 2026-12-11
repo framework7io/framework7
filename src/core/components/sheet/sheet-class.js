@@ -697,6 +697,13 @@ class Sheet extends Modal {
         sheet.setSwipeStep(false);
       }
     });
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    sheet.on('beforeDestroy', () => {
+      app.off('click', handleClick);
+      app.off('resize', onResize);
+      $(document).off('keydown', onKeyDown);
+    });
     sheet.on('opened', () => {
       if (sheet.params.closeByOutsideClick || sheet.params.closeByBackdropClick) {
         app.on('click', handleClick);
