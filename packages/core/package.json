@@ -54,6 +54,20 @@
     },
     "./types": "./framework7-types.d.ts",
     "./shared/*": "./shared/*",
+    "./components/statusbar": "./components/statusbar/statusbar.js",
+    "./components/view": "./components/view/view.js",
+    "./components/navbar": "./components/navbar/navbar.js",
+    "./components/toolbar": "./components/toolbar/toolbar.js",
+    "./components/subnavbar": "./components/subnavbar/subnavbar.js",
+    "./components/touch-ripple": "./components/touch-ripple/touch-ripple.js",
+    "./components/modal": "./components/modal/modal.js",
+    "./components/page": "./components/page/page.js",
+    "./components/link": "./components/link/link.js",
+    "./components/block": "./components/block/block.js",
+    "./components/list": "./components/list/list.js",
+    "./components/badge": "./components/badge/badge.js",
+    "./components/button": "./components/button/button.js",
+    "./components/icon": "./components/icon/icon.js",
     "./components/dialog": "./components/dialog/dialog.js",
     "./components/popup": "./components/popup/popup.js",
     "./components/login-screen": "./components/login-screen/login-screen.js",
@@ -106,6 +120,21 @@
     "./components/area-chart": "./components/area-chart/area-chart.js",
     "./components/typography": "./components/typography/typography.js",
     "./components/breadcrumbs": "./components/breadcrumbs/breadcrumbs.js",
+    "./components/app/less": "./components/app/app.less",
+    "./components/statusbar/less": "./components/statusbar/statusbar.less",
+    "./components/view/less": "./components/view/view.less",
+    "./components/navbar/less": "./components/navbar/navbar.less",
+    "./components/toolbar/less": "./components/toolbar/toolbar.less",
+    "./components/subnavbar/less": "./components/subnavbar/subnavbar.less",
+    "./components/touch-ripple/less": "./components/touch-ripple/touch-ripple.less",
+    "./components/modal/less": "./components/modal/modal.less",
+    "./components/page/less": "./components/page/page.less",
+    "./components/link/less": "./components/link/link.less",
+    "./components/block/less": "./components/block/block.less",
+    "./components/list/less": "./components/list/list.less",
+    "./components/badge/less": "./components/badge/badge.less",
+    "./components/button/less": "./components/button/button.less",
+    "./components/icon/less": "./components/icon/icon.less",
     "./components/dialog/less": "./components/dialog/dialog.less",
     "./components/dialog/css": "./components/dialog/dialog.css",
     "./components/dialog/css/rtl": "./components/dialog/dialog-rtl.css",
@@ -268,6 +297,48 @@
     "*": {
       ".": [
         "./framework7.d.ts"
+      ],
+      "components/statusbar": [
+        "./components/statusbar/statusbar.d.ts"
+      ],
+      "components/view": [
+        "./components/view/view.d.ts"
+      ],
+      "components/navbar": [
+        "./components/navbar/navbar.d.ts"
+      ],
+      "components/toolbar": [
+        "./components/toolbar/toolbar.d.ts"
+      ],
+      "components/subnavbar": [
+        "./components/subnavbar/subnavbar.d.ts"
+      ],
+      "components/touch-ripple": [
+        "./components/touch-ripple/touch-ripple.d.ts"
+      ],
+      "components/modal": [
+        "./components/modal/modal.d.ts"
+      ],
+      "components/page": [
+        "./components/page/page.d.ts"
+      ],
+      "components/link": [
+        "./components/link/link.d.ts"
+      ],
+      "components/block": [
+        "./components/block/block.d.ts"
+      ],
+      "components/list": [
+        "./components/list/list.d.ts"
+      ],
+      "components/badge": [
+        "./components/badge/badge.d.ts"
+      ],
+      "components/button": [
+        "./components/button/button.d.ts"
+      ],
+      "components/icon": [
+        "./components/icon/icon.d.ts"
       ],
       "components/dialog": [
         "./components/dialog/dialog.d.ts"
