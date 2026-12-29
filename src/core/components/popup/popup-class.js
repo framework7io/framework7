@@ -304,7 +304,7 @@ class Popup extends Modal {
       $el.on(app.touchEvents.start, handleTouchStart, passive);
       app.on('touchmove', handleTouchMove);
       app.on('touchend:passive', handleTouchEnd);
-      popup.once('popupDestroy', () => {
+      popup.once('popupBeforeDestroy', () => {
         $el.off(app.touchEvents.start, handleTouchStart, passive);
         app.off('touchmove', handleTouchMove);
         app.off('touchend:passive', handleTouchEnd);
@@ -367,6 +367,14 @@ class Popup extends Modal {
     // Destroyed while open (e.g. unmounted by a framework), it never closes:
     // drop the listeners its opening added, which would read its deleted params.
     popup.on('beforeDestroy', () => {
+      if (popup.opened) {
+        $el.prevAll('.popup.modal-in').eq(0).removeClass('popup-behind');
+        $el.removeClass('popup-push-in');
+        if (isPush && $el.prevAll('.popup-push.modal-in').length === 0) {
+          popup.$htmlEl[0].style.removeProperty('--f7-popup-push-scale');
+          popup.$htmlEl[0].style.removeProperty('--f7-popup-push-offset');
+        }
+      }
       app.off('click', handleClick);
       app.off('resize', updatePushOffset);
       $(document).off('keydown', onKeyDown);
