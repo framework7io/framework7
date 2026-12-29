@@ -202,6 +202,7 @@ function buildTypings(cb) {
     .replace('// EXPORT_COMPONENTS', `export { ${componentExports.join(', ')} }`);
 
   fs.writeFileSync(`${output}/framework7-vue.d.ts`, mainTypings);
+  fs.copyFileSync('src/vue/framework7-vue-bundle.d.ts', `${output}/framework7-vue-bundle.d.ts`);
 
   if (cb) cb();
 }
