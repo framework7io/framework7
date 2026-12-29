@@ -51,6 +51,11 @@ class CustomModal extends Modal {
       }
     }
 
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    customModal.on('beforeDestroy', () => {
+      app.off('click', handleClick);
+    });
     customModal.on('customModalOpened', () => {
       if (customModal.params.closeByBackdropClick && customModal.params.backdrop) {
         app.on('click', handleClick);

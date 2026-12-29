@@ -243,6 +243,13 @@ class Actions extends Modal {
       });
     }
 
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    actions.on('beforeDestroy', () => {
+      if (popover) popover.destroy();
+      app.off('click', handleClick);
+      $(document).off('keydown', onKeyDown);
+    });
     actions.on('opened', () => {
       if (actions.params.closeByBackdropClick || actions.params.closeByOutsideClick) {
         app.on('click', handleClick);

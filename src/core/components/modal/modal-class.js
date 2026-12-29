@@ -47,6 +47,7 @@ class Modal extends Framework7Class {
 
   onOpened() {
     const modal = this;
+    if (!modal.type || !modal.$el) return;
     modal.$el.trigger(`modal:opened ${modal.type.toLowerCase()}:opened`);
     modal.emit(`local::opened modalOpened ${modal.type}Opened`, modal);
   }
@@ -248,6 +249,42 @@ class Modal extends Framework7Class {
     return modal;
   }
 
+  // Silently (without close/closed events) reverts everything that was done on open
+  cleanupOnDestroy() {
+    const modal = this;
+    const { $el, $backdropEl, type, opened } = modal;
+    if (dialogsQueue.indexOf(modal) >= 0) {
+      dialogsQueue.splice(dialogsQueue.indexOf(modal), 1);
+    }
+    if (opened) {
+      modal.opened = false;
+      openedModals.splice(openedModals.indexOf(modal), 1);
+      if (!openedModals.some((openedModal) => openedModal.type === type)) {
+        $('html').removeClass(`with-modal-${type.toLowerCase()}`);
+      }
+      $el.removeClass('modal-in not-animated').hide();
+      // Backdrop can be shared with other opened modals
+      const isBackdropInUse =
+        $backdropEl &&
+        openedModals.some(
+          (openedModal) => openedModal.$backdropEl && openedModal.$backdropEl[0] === $backdropEl[0],
+        );
+      if ($backdropEl && !isBackdropInUse) {
+        $backdropEl.removeClass('backdrop-in');
+      }
+    }
+    if (
+      modal.params.backdrop &&
+      (modal.params.backdropUnique || modal.forceBackdropUnique) &&
+      $backdropEl
+    ) {
+      $backdropEl.remove();
+    }
+    if (opened && type === 'dialog') {
+      clearDialogsQueue();
+    }
+  }
+
   destroy() {
     const modal = this;
     if (modal.destroyed) return;
@@ -257,6 +294,7 @@ class Modal extends Framework7Class {
       if (modal.$el.length && modal.$el[0].f7Modal) {
         delete modal.$el[0].f7Modal;
       }
+      modal.cleanupOnDestroy();
     }
     deleteProps(modal);
     modal.destroyed = true;

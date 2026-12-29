@@ -652,7 +652,7 @@ class Sheet extends Modal {
       $el.on(app.touchEvents.start, handleTouchStart, passive);
       app.on('touchmove', handleTouchMove);
       app.on('touchend:passive', handleTouchEnd);
-      sheet.once('sheetDestroy', () => {
+      sheet.once('sheetBeforeDestroy', () => {
         $el.off(app.touchEvents.start, handleTouchStart, passive);
         app.off('touchmove', handleTouchMove);
         app.off('touchend:passive', handleTouchEnd);
@@ -696,6 +696,25 @@ class Sheet extends Modal {
       } else if (sheet.params.swipeToStep) {
         sheet.setSwipeStep(false);
       }
+    });
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    sheet.on('beforeDestroy', () => {
+      if (sheet.opened) {
+        $el.prevAll('.popup.modal-in').eq(0).removeClass('popup-behind');
+        if (sheet.push) {
+          $el.removeClass('sheet-modal-push-in');
+          sheet.$htmlEl[0].style.removeProperty('--f7-sheet-push-scale');
+          sheet.$htmlEl[0].style.removeProperty('--f7-sheet-push-offset');
+          if ($pushViewEl) {
+            $pushViewEl.transform('');
+            $pushViewEl.css('border-radius', '');
+          }
+        }
+      }
+      app.off('click', handleClick);
+      app.off('resize', onResize);
+      $(document).off('keydown', onKeyDown);
     });
     sheet.on('opened', () => {
       if (sheet.params.closeByOutsideClick || sheet.params.closeByBackdropClick) {

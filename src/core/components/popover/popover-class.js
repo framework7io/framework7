@@ -161,6 +161,13 @@ class Popover extends Modal {
       });
     }
 
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    popover.on('beforeDestroy', () => {
+      app.off('touchstart', handleTouchStart);
+      app.off('click', handleClick);
+      $(document).off('keydown', onKeyDown);
+    });
     popover.on('popoverOpened', () => {
       if (popover.params.closeByOutsideClick || popover.params.closeByBackdropClick) {
         app.on('touchstart', handleTouchStart);

@@ -208,6 +208,12 @@ class Dialog extends Modal {
       }
     }
 
+    // Destroyed while open (e.g. unmounted by a framework), it never closes:
+    // drop the listeners its opening added, which would read its deleted params.
+    dialog.on('beforeDestroy', () => {
+      app.off('click', handleClick);
+      $(document).off('keydown', onKeyDown);
+    });
     dialog.on('opened', () => {
       if (dialog.params.closeByBackdropClick) {
         app.on('click', handleClick);
