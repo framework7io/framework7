@@ -1,6 +1,7 @@
 import $ from '../../shared/dom7.js';
 import { extend, deleteProps } from '../../shared/utils.js';
 import Framework7Class from '../../shared/class.js';
+import snapToStep from '../../shared/snap-to-step.js';
 
 class Stepper extends Framework7Class {
   constructor(app, params) {
@@ -314,7 +315,7 @@ class Stepper extends Framework7Class {
 
     const oldValue = stepper.value;
 
-    let value = Math.round(newValue / step) * step;
+    let value = snapToStep(newValue, step, min);
     if (stepper.params.wraps && withWraps) {
       if (value > max) value = min;
       if (value < min) value = max;
