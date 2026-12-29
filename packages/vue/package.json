@@ -5,12 +5,12 @@
   "type": "module",
   "exports": {
     ".": {
-      "import": "./framework7-vue.js",
-      "types": "./framework7-vue.d.ts"
+      "types": "./framework7-vue.d.ts",
+      "import": "./framework7-vue.js"
     },
     "./bundle": {
-      "import": "./framework7-vue-bundle.js",
-      "types": "./framework7-vue.d.ts"
+      "types": "./framework7-vue-bundle.d.ts",
+      "import": "./framework7-vue-bundle.js"
     },
     "./components/*": "./components/*",
     "./shared/*": "./shared/*"
