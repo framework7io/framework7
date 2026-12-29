@@ -78,6 +78,13 @@ class Range extends Framework7Class {
       }
     }
 
+    // Framework components allow to pass these params as strings
+    'step min max'.split(' ').forEach((paramName) => {
+      if (typeof range.params[paramName] === 'string') {
+        range.params[paramName] = Number(range.params[paramName]);
+      }
+    });
+
     let $inputEl;
     if (!range.params.dual) {
       if (range.params.inputEl) {
