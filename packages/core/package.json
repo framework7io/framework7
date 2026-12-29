@@ -54,6 +54,21 @@
     },
     "./types": "./framework7-types.d.ts",
     "./shared/*": "./shared/*",
+    "./components/statusbar": "./components/statusbar/statusbar.js",
+    "./components/view": "./components/view/view.js",
+    "./components/navbar": "./components/navbar/navbar.js",
+    "./components/toolbar": "./components/toolbar/toolbar.js",
+    "./components/subnavbar": "./components/subnavbar/subnavbar.js",
+    "./components/touch-ripple": "./components/touch-ripple/touch-ripple.js",
+    "./components/touch-highlight": "./components/touch-highlight/touch-highlight.js",
+    "./components/modal": "./components/modal/modal.js",
+    "./components/page": "./components/page/page.js",
+    "./components/link": "./components/link/link.js",
+    "./components/block": "./components/block/block.js",
+    "./components/list": "./components/list/list.js",
+    "./components/badge": "./components/badge/badge.js",
+    "./components/button": "./components/button/button.js",
+    "./components/icon": "./components/icon/icon.js",
     "./components/dialog": "./components/dialog/dialog.js",
     "./components/popup": "./components/popup/popup.js",
     "./components/login-screen": "./components/login-screen/login-screen.js",
@@ -104,8 +119,24 @@
     "./components/text-editor": "./components/text-editor/text-editor.js",
     "./components/pie-chart": "./components/pie-chart/pie-chart.js",
     "./components/area-chart": "./components/area-chart/area-chart.js",
-    "./components/typography": "./components/typography/typography.js",
     "./components/breadcrumbs": "./components/breadcrumbs/breadcrumbs.js",
+    "./components/typography": "./components/typography/typography.js",
+    "./components/app/less": "./components/app/app.less",
+    "./components/statusbar/less": "./components/statusbar/statusbar.less",
+    "./components/view/less": "./components/view/view.less",
+    "./components/navbar/less": "./components/navbar/navbar.less",
+    "./components/toolbar/less": "./components/toolbar/toolbar.less",
+    "./components/subnavbar/less": "./components/subnavbar/subnavbar.less",
+    "./components/touch-ripple/less": "./components/touch-ripple/touch-ripple.less",
+    "./components/touch-highlight/less": "./components/touch-highlight/touch-highlight.less",
+    "./components/modal/less": "./components/modal/modal.less",
+    "./components/page/less": "./components/page/page.less",
+    "./components/link/less": "./components/link/link.less",
+    "./components/block/less": "./components/block/block.less",
+    "./components/list/less": "./components/list/list.less",
+    "./components/badge/less": "./components/badge/badge.less",
+    "./components/button/less": "./components/button/button.less",
+    "./components/icon/less": "./components/icon/icon.less",
     "./components/dialog/less": "./components/dialog/dialog.less",
     "./components/dialog/css": "./components/dialog/dialog.css",
     "./components/dialog/css/rtl": "./components/dialog/dialog-rtl.css",
@@ -256,18 +287,63 @@
     "./components/area-chart/less": "./components/area-chart/area-chart.less",
     "./components/area-chart/css": "./components/area-chart/area-chart.css",
     "./components/area-chart/css/rtl": "./components/area-chart/area-chart-rtl.css",
-    "./components/typography/less": "./components/typography/typography.less",
-    "./components/typography/css": "./components/typography/typography.css",
-    "./components/typography/css/rtl": "./components/typography/typography-rtl.css",
     "./components/breadcrumbs/less": "./components/breadcrumbs/breadcrumbs.less",
     "./components/breadcrumbs/css": "./components/breadcrumbs/breadcrumbs.css",
-    "./components/breadcrumbs/css/rtl": "./components/breadcrumbs/breadcrumbs-rtl.css"
+    "./components/breadcrumbs/css/rtl": "./components/breadcrumbs/breadcrumbs-rtl.css",
+    "./components/typography/less": "./components/typography/typography.less",
+    "./components/typography/css": "./components/typography/typography.css",
+    "./components/typography/css/rtl": "./components/typography/typography-rtl.css"
   },
   "typings": "framework7.d.ts",
   "typesVersions": {
     "*": {
       ".": [
         "./framework7.d.ts"
+      ],
+      "components/statusbar": [
+        "./components/statusbar/statusbar.d.ts"
+      ],
+      "components/view": [
+        "./components/view/view.d.ts"
+      ],
+      "components/navbar": [
+        "./components/navbar/navbar.d.ts"
+      ],
+      "components/toolbar": [
+        "./components/toolbar/toolbar.d.ts"
+      ],
+      "components/subnavbar": [
+        "./components/subnavbar/subnavbar.d.ts"
+      ],
+      "components/touch-ripple": [
+        "./components/touch-ripple/touch-ripple.d.ts"
+      ],
+      "components/touch-highlight": [
+        "./components/touch-highlight/touch-highlight.d.ts"
+      ],
+      "components/modal": [
+        "./components/modal/modal.d.ts"
+      ],
+      "components/page": [
+        "./components/page/page.d.ts"
+      ],
+      "components/link": [
+        "./components/link/link.d.ts"
+      ],
+      "components/block": [
+        "./components/block/block.d.ts"
+      ],
+      "components/list": [
+        "./components/list/list.d.ts"
+      ],
+      "components/badge": [
+        "./components/badge/badge.d.ts"
+      ],
+      "components/button": [
+        "./components/button/button.d.ts"
+      ],
+      "components/icon": [
+        "./components/icon/icon.d.ts"
       ],
       "components/dialog": [
         "./components/dialog/dialog.d.ts"
@@ -366,7 +442,7 @@
         "./components/infinite-scroll/infinite-scroll.d.ts"
       ],
       "components/pull-to-refresh": [
-        "./components/pull-to-refresh/pull-to-refresh"
+        "./components/pull-to-refresh/pull-to-refresh.d.ts"
       ],
       "components/data-table": [
         "./components/data-table/data-table.d.ts"
@@ -398,6 +474,9 @@
       "components/tooltip": [
         "./components/tooltip/tooltip.d.ts"
       ],
+      "components/gauge": [
+        "./components/gauge/gauge.d.ts"
+      ],
       "components/skeleton": [
         "./components/skeleton/skeleton.d.ts"
       ],
@@ -409,6 +488,15 @@
       ],
       "components/text-editor": [
         "./components/text-editor/text-editor.d.ts"
+      ],
+      "components/pie-chart": [
+        "./components/pie-chart/pie-chart.d.ts"
+      ],
+      "components/area-chart": [
+        "./components/area-chart/area-chart.d.ts"
+      ],
+      "components/breadcrumbs": [
+        "./components/breadcrumbs/breadcrumbs.d.ts"
       ],
       "components/typography": [
         "./components/typography/typography.d.ts"

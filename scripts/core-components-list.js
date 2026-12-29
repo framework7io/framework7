@@ -6,6 +6,7 @@ module.exports = [
   'toolbar',
   'subnavbar',
   'touch-ripple',
+  'touch-highlight',
   'modal',
   'page',
   'link',

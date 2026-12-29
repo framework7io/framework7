@@ -14,8 +14,49 @@ const getConfig = require('./get-core-config.js');
 const banner = require('./banners/core.js');
 const getOutput = require('./get-output.js');
 const fs = require('./utils/fs-extra.js');
+const coreComponentsList = require('./core-components-list.js');
 
 let cache;
+
+// Generate components entries in "exports" and "typesVersions" of core package.json
+function updatePackageExports(pkgPath, components) {
+  const pkg = JSON.parse(fs.readFileSync(pkgPath));
+  const names = [...coreComponentsList, ...components.map((c) => c.name)];
+  const hasFile = (name, ext) => fs.existsSync(`./src/core/components/${name}/${name}.${ext}`);
+  const withoutComponents = (obj, prefix) =>
+    Object.fromEntries(Object.entries(obj).filter(([key]) => !key.startsWith(prefix)));
+
+  const exports = withoutComponents(pkg.exports, './components/');
+  names.forEach((name) => {
+    if (hasFile(name, 'js')) {
+      exports[`./components/${name}`] = `./components/${name}/${name}.js`;
+    }
+  });
+  names.forEach((name) => {
+    if (!hasFile(name, 'less')) return;
+    exports[`./components/${name}/less`] = `./components/${name}/${name}.less`;
+    // core components styles are part of framework7.css, there are no separate CSS files for them
+    if (coreComponentsList.includes(name)) return;
+    exports[`./components/${name}/css`] = `./components/${name}/${name}.css`;
+    exports[`./components/${name}/css/rtl`] = `./components/${name}/${name}-rtl.css`;
+  });
+  pkg.exports = exports;
+
+  const { '.': rootTypes, ...otherTypes } = withoutComponents(
+    pkg.typesVersions['*'],
+    'components/',
+  );
+  const componentsTypes = {};
+  names.forEach((name) => {
+    if (hasFile(name, 'd.ts')) {
+      componentsTypes[`components/${name}`] = [`./components/${name}/${name}.d.ts`];
+    }
+  });
+  pkg.typesVersions['*'] = { '.': rootTypes, ...componentsTypes, ...otherTypes };
+
+  fs.writeFileSync(pkgPath, `${JSON.stringify(pkg, '', 2)}\n`);
+}
+
 async function modular({ components }) {
   const outputDir = path.resolve(`${getOutput()}`, 'core');
   await exec.promise(
@@ -123,20 +164,7 @@ async function modular({ components }) {
 
   // update package.json
   if (process.env.NODE_ENV === 'production') {
-    // eslint-disable-next-line
-    const targetPkg = require(`${outputDir}/package.json`);
-    Object.keys(targetPkg.exports).forEach((key) => {
-      if (key[0] === './components/') delete targetPkg.exports[key];
-    });
-    components.forEach((c) => {
-      targetPkg.exports[`./components/${c.name}`] = `./components/${c.name}/${c.name}.js`;
-      targetPkg.exports[`./components/${c.name}/less`] = `./components/${c.name}/${c.name}.less`;
-      targetPkg.exports[`./components/${c.name}/css`] = `./components/${c.name}/${c.name}.css`;
-      // eslint-disable-next-line
-      targetPkg.exports[`./components/${c.name}/css/rtl`] =
-        `./components/${c.name}/${c.name}-rtl.css`;
-    });
-    fs.writeFileSync(`${outputDir}/package.json`, `${JSON.stringify(targetPkg, '', 2)}\n`);
+    updatePackageExports(`${outputDir}/package.json`, components);
   }
 }
 
