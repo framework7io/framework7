@@ -1,6 +1,12 @@
 import React from 'react';
 import { Navbar, Page, BlockTitle, List, ListItem, Toggle } from 'framework7-react';
 
+const ControlledToggle = () => {
+  const [checked, setChecked] = React.useState(false);
+
+  return <Toggle checked={checked} onToggleChange={setChecked} />;
+};
+
 export default () => (
   <Page>
     <Navbar title="Toggle" backLink></Navbar>
@@ -37,6 +43,13 @@ export default () => (
       <ListItem>
         <span>Wonder Woman</span>
         <Toggle color="pink" />
+      </ListItem>
+    </List>
+    <BlockTitle>Controlled Toggle</BlockTitle>
+    <List simpleList strong inset>
+      <ListItem>
+        <span>Notifications</span>
+        <ControlledToggle />
       </ListItem>
     </List>
   </Page>

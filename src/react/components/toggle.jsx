@@ -50,8 +50,21 @@ const Toggle = (props) => {
   const elRef = useRef(null);
   const inputElRef = useRef(null);
 
-  const onChange = (event) => {
+  const controlled = checked !== undefined;
+  const emitChange = (event) => {
+    const nextChecked = event.target.checked;
     emit(props, 'change', event);
+    if (f7Toggle.current) emit(props, 'toggleChange', nextChecked);
+  };
+
+  const onReactChange = (event) => {
+    // Notify controlled inputs before React restores the previous checked prop.
+    if (controlled) emitChange(event);
+  };
+
+  const onNativeChange = (event) => {
+    // Keep DOM7 change events from gestures and programmatic toggles.
+    if (!controlled || !event.isTrusted) emitChange(event);
   };
 
   useTooltip(elRef, props);
@@ -61,20 +74,10 @@ const Toggle = (props) => {
     f7Toggle.current.checked = newValue;
   });
 
-  const onToggleChange = (toggleInstance) => {
-    emit(props, 'toggleChange', toggleInstance.checked);
-  };
-
-  const toggleEvents = (method) => {
-    if (!f7Toggle.current) return;
-    f7Toggle.current[method]('toggleChange', onToggleChange);
-  };
-
   const onMount = () => {
     f7ready(() => {
       if (!init || !elRef.current) return;
       f7Toggle.current = f7.toggle.create({ el: elRef.current });
-      toggleEvents('on');
     });
   };
 
@@ -86,14 +89,12 @@ const Toggle = (props) => {
   };
 
   useIsomorphicLayoutEffect(() => {
-    toggleEvents('on');
     if (inputElRef.current) {
-      inputElRef.current.addEventListener('change', onChange);
+      inputElRef.current.addEventListener('change', onNativeChange);
     }
     return () => {
-      toggleEvents('off');
       if (inputElRef.current) {
-        inputElRef.current.removeEventListener('change', onChange);
+        inputElRef.current.removeEventListener('change', onNativeChange);
       }
     };
   });
@@ -125,7 +126,7 @@ const Toggle = (props) => {
         checked={checked}
         defaultChecked={defaultChecked}
         value={value}
-        onChange={() => {}}
+        onChange={onReactChange}
       />
       <span className="toggle-icon" />
     </label>
