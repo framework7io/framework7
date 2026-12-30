@@ -411,7 +411,11 @@ class Stepper extends Framework7Class {
       const powVal = 10 ** stepper.params.decimalPoint;
       newValue = Math.round(newValue * powVal).toFixed(stepper.params.decimalPoint + 1) / powVal;
       stepper.value = parseFloat(String(newValue).replace(',', '.'));
-      stepper.$inputEl.val(stepper.value);
+      // Keep typed trailing zeros, otherwise "1.0" becomes "1" and it is not possible to type 1.05
+      const [, decimals = ''] = inputTxt.match(/[.,](\d*)/) || [];
+      stepper.$inputEl.val(
+        stepper.value.toFixed(Math.min(decimals.length, stepper.params.decimalPoint)),
+      );
       return stepper;
     }
     stepper.value = inputTxt;
