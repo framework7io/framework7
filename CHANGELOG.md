@@ -1,5 +1,17 @@
 # Change Log
 
+# [9.5.0](https://github.com/framework7io/framework7/compare/v9.4.0...v9.5.0) (2026-12-30)
+
+### Bug Fixes
+
+* **core:** expose core components module, types and Less subpaths ([#4430](https://github.com/framework7io/framework7/issues/4430)) ([5e624a3](https://github.com/framework7io/framework7/commit/5e624a30f3a1476c261c69dcaf39dbddaa65e270)), closes [#4429](https://github.com/framework7io/framework7/issues/4429)
+* **modals:** clean up listeners and opened state when destroyed while open ([#4427](https://github.com/framework7io/framework7/issues/4427)) ([95c9be4](https://github.com/framework7io/framework7/commit/95c9be440721677480286b6810e0bb39326d42c8)), closes [#4426](https://github.com/framework7io/framework7/issues/4426)
+* **range:** snap values to steps counted from min without float noise ([#4425](https://github.com/framework7io/framework7/issues/4425)) ([c55c9fb](https://github.com/framework7io/framework7/commit/c55c9fba560e3058ffbdc706083d631fd712bc29))
+* **stepper:** snap values to steps counted from min without float noise ([1e1b80d](https://github.com/framework7io/framework7/commit/1e1b80d2c851f8db3513a90a3c5c20de5a60feee))
+* **vue:** publish bundle type declarations ([#4431](https://github.com/framework7io/framework7/issues/4431)) ([d6a3834](https://github.com/framework7io/framework7/commit/d6a383463c5f2e06424fa53fd18819e624e72ee2)), closes [#4145](https://github.com/framework7io/framework7/issues/4145) [#4334](https://github.com/framework7io/framework7/issues/4334)
+
+
+
 # [9.4.0](https://github.com/framework7io/framework7/compare/v9.3.0...v9.4.0) (2026-11-27)
 
 

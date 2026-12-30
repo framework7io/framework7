@@ -1,6 +1,6 @@
 {
   "name": "framework7",
-  "version": "9.4.0",
+  "version": "9.5.0",
   "description": "Full featured mobile HTML framework for building iOS & Android apps",
   "type": "module",
   "exports": {
@@ -560,5 +560,5 @@
     "ssr-window": "^5.0.1",
     "swiper": "^12.1.2"
   },
-  "releaseDate": "November 27, 2026"
+  "releaseDate": "December 30, 2026"
 }
