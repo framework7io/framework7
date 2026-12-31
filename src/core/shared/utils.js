@@ -81,16 +81,23 @@ export function parseUrlQuery(url) {
   let param;
   let length;
   if (typeof urlToParse === 'string' && urlToParse.length) {
+    const decode = (value) => {
+      try {
+        return decodeURIComponent(value);
+      } catch (e) {
+        return value;
+      }
+    };
+    // The fragment is not part of the query, even if it contains '?' or '&'
+    urlToParse = urlToParse.split('#')[0];
     urlToParse = urlToParse.indexOf('?') > -1 ? urlToParse.replace(/\S*\?/, '') : '';
     params = urlToParse.split('&').filter((paramsPart) => paramsPart !== '');
     length = params.length;
 
     for (i = 0; i < length; i += 1) {
-      param = params[i].replace(/#\S+/g, '').split('=');
-      query[decodeURIComponent(param[0])] =
-        typeof param[1] === 'undefined'
-          ? undefined
-          : decodeURIComponent(param.slice(1).join('=')) || '';
+      param = params[i].split('=');
+      query[decode(param[0])] =
+        typeof param[1] === 'undefined' ? undefined : decode(param.slice(1).join('=')) || '';
     }
   }
   return query;
