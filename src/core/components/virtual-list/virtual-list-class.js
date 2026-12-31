@@ -517,9 +517,8 @@ class VirtualList extends Framework7Class {
         const indexShift = fromIndex < toIndex ? -1 : 1;
         if (cachedIndex < leftIndex || cachedIndex > rightIndex)
           newCache[cachedIndex] = vl.domCache[cachedIndex];
-        if (cachedIndex === leftIndex) newCache[rightIndex] = vl.domCache[cachedIndex];
-        if (cachedIndex > leftIndex && cachedIndex <= rightIndex)
-          newCache[cachedIndex + indexShift] = vl.domCache[cachedIndex];
+        else if (cachedIndex === fromIndex) newCache[toIndex] = vl.domCache[cachedIndex];
+        else newCache[cachedIndex + indexShift] = vl.domCache[cachedIndex];
       });
       vl.domCache = newCache;
     }
